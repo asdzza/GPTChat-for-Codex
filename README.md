@@ -22,16 +22,16 @@ Codex 擅长在真实环境里执行：改代码、跑测试、处理文件。�
 
 ```mermaid
 flowchart TD
-    A[ChatGPT 网页 · Chat 模式]
-    B[tunnel-client · 服务器本地]
-    C[只读 MCP 服务]
-    D[代码 / 日志 / 交接文件]
-    E[Codex / 其他 Agent]
+    A["ChatGPT 网页<br/>Chat 模式"]
+    B["tunnel-client<br/>服务器本地"]
+    C["只读 MCP 服务"]
+    D["代码 / 日志<br/>交接文件"]
+    E["Codex / Agent"]
 
-    A <-->|Secure MCP Tunnel| B
-    B <-->|127.0.0.1:8767| C
-    C -->|只读，限白名单目录| D
-    E -->|读写与执行| D
+    A <-->|"Secure MCP Tunnel"| B
+    B <-->|"127.0.0.1:8767"| C
+    C -->|"只读，限白名单"| D
+    E -->|"读写与执行"| D
 ```
 
 - ChatGPT 通过 OpenAI **Secure MCP Tunnel** 连接服务器，不需要公网入站端口；
