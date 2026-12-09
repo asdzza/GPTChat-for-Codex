@@ -1,0 +1,15 @@
+[Unit]
+Description=Read-only research files MCP server
+
+[Service]
+Type=exec
+WorkingDirectory=%h/mcp-readonly
+EnvironmentFile=%h/.config/mcp-readonly.env
+ExecStart=%h/mcp-readonly/.venv/bin/python -B %h/mcp-readonly/readonly_mcp.py
+Restart=always
+RestartSec=2s
+UMask=0077
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

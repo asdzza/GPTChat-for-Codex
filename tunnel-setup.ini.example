@@ -1,0 +1,4 @@
+# Copy to ~/.config/tunnel-client/setup.ini and set mode 600 before editing.
+[tunnel]
+tunnel_id =
+runtime_api_key =

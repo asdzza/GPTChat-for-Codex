@@ -1,0 +1,4 @@
+fastmcp==2.14.7
+mcp==1.30.0
+httpx==0.29.0
+PyYAML==6.0.4

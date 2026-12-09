@@ -1,0 +1,19 @@
+[Unit]
+Description=OpenAI Secure MCP Tunnel for the research read-only MCP server
+Wants=mcp-readonly.service
+After=mcp-readonly.service
+ConditionPathExists=%h/.config/tunnel-client/research-readonly.yaml
+ConditionPathExists=%h/.config/tunnel-client/runtime.key
+
+[Service]
+Type=exec
+WorkingDirectory=%h/mcp-readonly
+EnvironmentFile=%h/.config/mcp-readonly.env
+ExecStart=%h/.local/bin/tunnel-client run --profile research-readonly --profile-dir %h/.config/tunnel-client --mcp.startup-wait-timeout=15s --allow-remote-ui=false
+Restart=always
+RestartSec=3s
+UMask=0077
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target
